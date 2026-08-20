@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> CookMaster — Cooking Planner</title>
+<style>
+:root{
+  --orange:#ff6b00; --orange2:#ff8a2b; --dark:#171717; --cream:#fff8ef;
+  --green:#27a844; --blue:#3b82f6; --purple:#8b5cf6; --text:#242424; --muted:#707070;
+  --card:#fff; --line:#ece7df; --shadow:0 10px 30px rgba(40,25,10,.08)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:#fafafa;color:var(--text)}
+button,input{font:inherit}
+button{cursor:pointer}
+.nav{
+  position:sticky;
+  top:0;z-index:20;
+  background:rgba(23,23,23,.97);
+  color:#fff;height:68px;
+  display:flex;
+  align-items:center;
+  padding:0 5%;gap:28px
+}
+.logo{font-size:24px;
+  font-weight:800;
+  margin-right:auto
+}
+.logo span{
+  color:var(--orange)
+}
+.nav a{
+  color:#fff;
+  text-decoration:none;
+  padding:23px 4px;
+  border-bottom:3px solid transparent;
+  font-size:15px}
+.nav a:hover,.nav a.active{border-color:var(--orange)}
+.theme{border:0;background:none;color:white;font-size:22px}
+.hero{min-height:380px;background:
+linear-gradient(90deg,rgba(17,17,17,.98) 0%,rgba(17,17,17,.88) 45%,rgba(17,17,17,.25) 100%),
+radial-gradient(circle at 80% 50%,#d85c16 0 8%,#6e351b 18%,#252525 48%,#121212 70%);
+color:#fff;padding:75px 6%;display:flex;align-items:center}
+.hero-content{max-width:650px}
+.eyebrow{color:#ff9a43;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.05;margin:12px 0}
+.hero h1 span{color:var(--orange)}
+.hero p{font-size:18px;line-height:1.6;color:#eee;max-width:600px}
+.hero-actions{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:13px 20px;font-weight:700}
+.btn.primary{background:var(--orange);color:#fff}.btn.secondary{background:#fff;color:#222}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px;max-width:600px}
+.quick div{padding:13px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:12px;text-align:center}
+main{max-width:1250px;margin:auto;padding:30px 20px 60px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:22px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+h2{font-size:23px}.section-head h2:after{content:"";display:block;width:42px;height:3px;background:var(--orange);margin-top:7px}
+.link{color:var(--orange);font-weight:700;border:0;background:none}
+.recipes{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.recipe{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.food{height:130px;display:grid;place-items:center;font-size:58px;background:linear-gradient(135deg,#fff1df,#ffd5a8)}
+.food.pasta{background:linear-gradient(135deg,#f9d98c,#f18a4b)}
+.food.paneer{background:linear-gradient(135deg,#ffd9a6,#e47b35)}
+.food.salad{background:linear-gradient(135deg,#c7f0c0,#78c97a)}
+.food.cake{background:linear-gradient(135deg,#e8c1b0,#8e4d38)}
+.recipe-body{padding:13px}.recipe h3{font-size:16px;margin-bottom:6px}.recipe small{color:var(--muted)}
+.meta{display:flex;justify-content:space-between;margin-top:12px;font-size:13px}
+.todo input[type=text],.shop input[type=text]{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px}
+.addrow{display:flex;gap:8px;margin-bottom:12px}.addrow input{flex:1}.addrow button{background:var(--orange);color:#fff;border:0;border-radius:9px;padding:0 16px}
+.list{list-style:none}.list li{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #eee}
+.list li:last-child{border-bottom:0}.list label{flex:1}.list input[type=checkbox]{width:19px;height:19px;accent-color:var(--green)}
+.done{text-decoration:line-through;color:#999}
+.del{background:none;border:0;color:#999;font-size:17px}.clear{color:#ef4444;background:none;border:0;margin-top:12px;font-size:13px}
+.planner{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.day{border:1px solid var(--line);border-radius:10px;padding:13px;background:#fffaf5}.day b{display:block;text-align:center;color:var(--orange);margin-bottom:13px}
+.meal{margin:10px 0;font-size:13px}.meal strong{display:block;font-size:11px;color:#888;text-transform:uppercase;margin-bottom:3px}
+.feature{display:grid;grid-template-columns:230px 1fr 1fr;gap:20px;align-items:center}.feature-art{height:220px;border-radius:14px;display:grid;place-items:center;font-size:95px;background:radial-gradient(circle,#ffce75,#e56b2b 55%,#813b20)}
+.ingredients li,.steps li{margin:8px 0;font-size:14px}.ingredients{list-style:none}.ingredients li:before{content:"✓";color:var(--green);font-weight:bold;margin-right:7px}.steps{list-style:none;counter-reset:step}.steps li{counter-increment:step}.steps li:before{content:counter(step);display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--orange);color:#fff;font-size:12px;font-weight:bold;margin-right:7px}
+.timer{text-align:center}.clock{width:170px;height:170px;border:7px solid var(--orange);border-radius:50%;display:grid;place-items:center;margin:12px auto;font-size:34px;font-weight:800}.presets{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.presets button{padding:9px 13px;border:1px solid #ddd;background:#fff;border-radius:8px}.timer-actions{display:flex;justify-content:center;gap:10px;margin-top:12px}.timer-actions button{border:0;border-radius:9px;padding:10px 18px;color:#fff;background:var(--green)}.timer-actions .reset{background:#ef4444}
+.footer{background:#181818;color:#ddd;padding:35px 6%;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}.footer h3{color:#fff;margin-bottom:10px}.footer p,.footer li{font-size:13px;line-height:1.8}.footer ul{list-style:none}.copyright{grid-column:1/-1;border-top:1px solid #333;padding-top:18px;text-align:center;color:#aaa;font-size:12px}
+.toast{position:fixed;right:20px;bottom:20px;background:#222;color:#fff;padding:12px 17px;border-radius:10px;opacity:0;transform:translateY(15px);transition:.25s;z-index:50}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.nav{gap:13px}.nav a{font-size:13px}.grid{grid-template-columns:1fr}.recipes{grid-template-columns:repeat(2,1fr)}.feature{grid-template-columns:1fr}.planner{grid-template-columns:repeat(2,1fr)}.footer{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.nav{height:auto;min-height:62px;flex-wrap:wrap;padding:12px 18px}.logo{width:100%}.nav a{padding:6px 2px}.hero{padding:55px 22px}.quick{grid-template-columns:repeat(2,1fr)}main{padding:20px 12px 45px}.recipes{grid-template-columns:1fr 1fr}.planner{grid-template-columns:1fr}.footer{grid-template-columns:1fr}.copyright{grid-column:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">👨‍🍳 Revanth<span>CookMaster</span></div>
+  <a class="active" href="#home">Home</a>
+  <a href="#recipes">🍴 Recipes</a>
+  <a href="#todo">✓ To-Do</a>
+  <a href="#planner">📅 Meal Planner</a>
+  <a href="#shopping">🛒 Shopping</a>
+  <a href="#timer">⏱ Timer</a>
+  <button class="theme" id="themeBtn" title="Toggle theme">☼</button>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">Your kitchen companion</div>
+    <h1>Welcome to <span>Revanth's cookbook</span></h1>
+    <p>Plan meals, organize recipes,love and  manage your cooking tasks and make delicious food without the kitchen chaos,feel every step while cooking .</p>
+    <div class="hero-actions">
+      <button class="btn primary" onclick="document.querySelector('#recipes').scrollIntoView()">Explore Recipes</button>
+      <button class="btn secondary" onclick="document.querySelector('#todo').scrollIntoView()">Start Planning</button>
+    </div>
+    <div class="quick">
+      <div>📖<br>Recipes</div><div>✓<br>To-Do</div><div>📅<br>Meal Plan</div><div>🛒<br>Shopping</div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="grid">
+    <section class="card" id="recipes">
+      <div class="section-head"><h2>Popular Recipes</h2><button class="link" onclick="showToast('Recipe library coming up!')">View all →</button></div>
+      <div class="recipes">
+        <article class="recipe"><div class="chicken noodles">🍝</div><div class="recipe-body"><h3>chicken noodles</h3><small>Indian street style</small><div class="meta"><span>⭐ 4.6</span><span>◷ 30 min</span></div></div></article>
+        <article class="recipe"><div class="chicken fried rice">🍛</div><div class="recipe-body"><h3>chicken fired rice</h3><small>Indian restaurant style</small><div class="meta"><span>⭐ 4.8</span><span>◷ 40 min</span></div></div></article>
+        <article class="recipe"><div class="vegitable fried rice">🥗</div><div class="recipe-body"><h3>vegetable fried rice</h3><small>Healthy</small><div class="meta"><span>⭐ 4.4</span><span>◷ 15 min</span></div></div></article>
+        <article class="recipe"><div class="sandwich">🍰</div><div class="recipe-body"><h3>chicken sandwich</h3><small>junkfood</small><div class="meta"><span>⭐ 4.7</span><span>◷ 50 min</span></div></div></article>
+      </div>
+    </section>
+
+    <section class="card todo" id="todo">
+      <div class="section-head"><h2>Today's To-Do</h2></div>
+      <div class="addrow"><input id="taskInput" type="text" placeholder="Add a cooking task..."><button onclick="addTask()">Add</button></div>
+      <ul class="list" id="taskList"></ul>
+      <button class="clear" onclick="clearCompleted('tasks')">Clear completed</button>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="card" id="planner">
+      <div class="section-head"><h2>Meal Planner</h2><button class="link" onclick="showToast('Your weekly plan is saved automatically.')">Save plan</button></div>
+      <div class="planner">
+        <div class="day"><b>MON</b><div class="meal"><strong>☀ Breakfast</strong>idli</div><div class="meal"><strong>🍲 Lunch</strong>rice&dal </div><div class="meal"><strong>☾ Dinner</strong>rice&sambar</div></div>
+        <div class="day"><b>TUE</b><div class="meal"><strong>☀ Breakfast</strong>uthappam</div><div class="meal"><strong>🍲 Lunch</strong>rice&dal</div><div class="meal"><strong>☾ Dinner</strong>Jeera rice</div></div>
+        <div class="day"><b>WED</b><div class="meal"><strong>☀ Breakfast</strong>vada</div><div class="meal"><strong>🍲 Lunch</strong>rice&dal</div><div class="meal"><strong>☾ Dinner</strong>paluao&paneer curry</div></div>
+        <div class="day"><b>THU</b><div class="meal"><strong>☀ Breakfast</strong>upma</div><div class="meal"><strong>🍲 Lunch</strong>rice&dal</div><div class="meal"><strong>☾ Dinner</strong>rice&sambar</div></div>
+        <div class="day"><b>FRI</b><div class="meal"><strong>☀ Breakfast</strong>idli</div><div class="meal"><strong>🍲 Lunch</strong>rice&dal</div><div class="meal"><strong>☾ Dinner</strong>chapathi&aloo curry</div></div>
+        <div class="day"><b>SAT</b><div class="meal"><strong>☀ Breakfast</strong>punugulu</div><div class="meal"><strong>🍲 Lunch</strong>rice&dal</div><div class="meal"><strong>☾ Dinner</strong>ric&sambar</div></div>
+      </div>
+    </section>
+
+    <section class="card shop" id="shopping">
+      <div class="section-head"><h2>Shopping List</h2></div>
+      <div class="addrow"><input id="shopInput" type="text" placeholder="Add ingredient..."><button style="background:var(--green)" onclick="addShop()">Add</button></div>
+      <ul class="list" id="shopList"></ul>
+      <button class="clear" onclick="clearCompleted('shopping')">Clear checked</button>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <div class="section-head"><h2>Recipe of the Day</h2><span>⭐ 4.7</span></div>
+      <div class="feature">
+        <div><h2 style="margin-bottom:8px">CHICKEN DUM BIRYANI</h2><p style="color:var(--muted);line-height:1.5;margin-bottom:15px">A hyderabadi wedding style chicken dum biryani with added flavours and spicy style</p>
+          <h3>Ingredients</h3><ul class="ingredients"><li>200g basmathi rice</li><li>2 onions, fried</li><li>1/2 kilo ckicken</li><li>all masala ingredients</li><li>water</li><li>coriander and curry leaves and chillies</li></ul>
+        </div>
+        <div><h3>Instructions</h3><ol class="steps"><li>Marinate the ckicken with all the masala ingridents and the curd add the ghee and squize the lemon,keep the ckicken in refrizrator for 1-2 hrs</li><li>soak the rice upto 1/2hr</li><li>now cook the marinated chicken upto the oilfloats on the upper layer,on other side boil the rice upto 70%</li><li>now keep the rice layer by layer on the ckicken recipe.</li><li>decorate with the food color add the fried onions,ghee,and etc as it looks attractive.</li><li>keep the tissue papers on the recipe and keep it for dum on medium flame upto 20 mins</li></ol><button class="btn primary" style="margin-top:12px" onclick="showToast('Full recipe opened!')">View Full Recipe</button></div>
+      </div>
+    </section>
+
+    <section class="card timer" id="timer">
+      <div class="section-head"><h2>Cooking Timer</h2></div>
+      <div class="clock" id="clock">25:00</div>
+      <div class="presets">
+        <button onclick="setTimer(5)">5 min</button><button onclick="setTimer(15)">15 min</button><button onclick="setTimer(25)">25 min</button><button onclick="customTimer()">Custom</button>
+      </div>
+      <div class="timer-actions"><button id="startBtn" onclick="toggleTimer()">Start</button><button class="reset" onclick="resetTimer()">Reset</button></div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div><h3>👨‍🍳 Cook<span style="color:var(--orange)">Master</span></h3><p>Making cooking simple, organized and enjoyable for everyone.</p></div>
+  <div><h3>Quick Links</h3><ul><li>Home</li><li>Recipes</li><li>To-Do</li><li>Meal Planner</li><li>Shopping List</li><li>Timer</li></ul></div>
+  <div><h3>Categories</h3><ul><li>Breakfast</li><li>Lunch</li><li>Dinner</li><li>Dessert</li><li>Healthy</li><li>Snacks</li></ul></div>
+  <div><h3>Cooking Tips</h3><ul><li>Plan your meals</li><li>Use fresh ingredients</li><li>Cook with love</li><li>Stay organized</li><li>Enjoy your food</li></ul></div>
+  <div class="copyright">© 2026 CookMaster. All rights reserved.</div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const defaultTasks=[
+  {text:"Prepare vegetables",done:true},{text:"Marinate chicken",done:false},
+  {text:"Boil rice",done:true},{text:"Make curry",done:false},
+];
+const defaultShop=[
+  {text:"Chicken",done:false},{text:"curd",done:true},{text:"milk",done:true},
+  {text:"chilles",done:false},{text:"Onions",done:false},{text:"rice",done:false}
+];
+let tasks=JSON.parse(localStorage.getItem("cook_tasks")||"null")||defaultTasks;
+let shopping=JSON.parse(localStorage.getItem("cook_shop")||"null")||defaultShop;
+
+function save(){localStorage.setItem("cook_tasks",JSON.stringify(tasks));localStorage.setItem("cook_shop",JSON.stringify(shopping))}
+function render(){
+  document.getElementById("taskList").innerHTML=tasks.map((x,i)=>`<li><input type="checkbox" ${x.done?"checked":""} onchange="toggle('tasks',${i})"><label class="${x.done?'done':''}">${esc(x.text)}</label><button class="del" onclick="removeItem('tasks',${i})">🗑</button></li>`).join("");
+  document.getElementById("shopList").innerHTML=shopping.map((x,i)=>`<li><input type="checkbox" ${x.done?"checked":""} onchange="toggle('shopping',${i})"><label class="${x.done?'done':''}">${esc(x.text)}</label><button class="del" onclick="removeItem('shopping',${i})">🗑</button></li>`).join("");
+}
+function esc(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function addTask(){let e=document.getElementById("taskInput"),v=e.value.trim();if(!v)return;e.value="";tasks.push({text:v,done:false});save();render();showToast("Cooking task added")}
+function addShop(){let e=document.getElementById("shopInput"),v=e.value.trim();if(!v)return;e.value="";shopping.push({text:v,done:false});save();render();showToast("Ingredient added")}
+function toggle(type,i){(type==="tasks"?tasks:shopping)[i].done=!(type==="tasks"?tasks:shopping)[i].done;save();render()}
+function removeItem(type,i){(type==="tasks"?tasks:shopping).splice(i,1);save();render()}
+function clearCompleted(type){if(type==="tasks")tasks=tasks.filter(x=>!x.done);else shopping=shopping.filter(x=>!x.done);save();render()}
+document.querySelectorAll("#taskInput,#shopInput").forEach(e=>e.addEventListener("keydown",x=>{if(x.key==="Enter")e.id==="taskInput"?addTask():addShop()}));
+
+let remaining=1500, running=false, interval;
+function updateClock(){let m=Math.floor(remaining/60),s=remaining%60;document.getElementById("clock").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`}
+function setTimer(min){clearInterval(interval);running=false;remaining=min*60;document.getElementById("startBtn").textContent="Start";updateClock()}
+function customTimer(){let n=prompt("Enter minutes:");if(n&&Number(n)>0)setTimer(Number(n))}
+function toggleTimer(){if(running){clearInterval(interval);running=false;document.getElementById("startBtn").textContent="Start";return}running=true;document.getElementById("startBtn").textContent="Pause";interval=setInterval(()=>{if(remaining<=0){clearInterval(interval);running=false;document.getElementById("startBtn").textContent="Start";showToast("⏰ Timer finished!");return}remaining--;updateClock()},1000)}
+function resetTimer(){setTimer(25)}
+function showToast(t){let e=document.getElementById("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2200)}
+
+document.getElementById("themeBtn").onclick=()=>{document.body.classList.toggle("night");document.body.style.background=document.body.classList.contains("night")?"#111":"#fafafa";document.querySelectorAll(".card,.recipe,.day").forEach(e=>{e.style.background=document.body.classList.contains("night")?"#1d1d1d":"";e.style.color=document.body.classList.contains("night")?"#eee":""})}
+render();
+</script>
+</body>
+</html>
